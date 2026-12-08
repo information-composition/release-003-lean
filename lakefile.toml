@@ -1,0 +1,19 @@
+name = "release003_palomar"
+defaultTargets = ["ReleaseThree", "Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "ReleaseThree"
+roots = ["ReleaseThree", "PairRestriction", "CubeInduction"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

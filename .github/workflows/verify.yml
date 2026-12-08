@@ -1,0 +1,41 @@
+name: Verify Release 003
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: Pinned Lean build and sandboxed Comparator
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check source and frozen-public-source fidelity
+        shell: bash
+        run: |
+          set -euo pipefail
+          original=$(mktemp -d)
+          for source in ReleaseThree.lean PairRestriction.lean CubeInduction.lean; do
+            curl --fail --silent --show-error --location "https://raw.githubusercontent.com/information-composition/research/b2c21fc7802ad4306d9e65ada2e489c0ad202d33/release-003/formal/$source" -o "$original/$source"
+          done
+          python3 check_source.py --original "$original"
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - name: Install the standard sandbox runtime
+        shell: bash
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap
+          command -v bwrap
+      - name: Full source build and bundled independent kernel comparison
+        run: bash scripts/verify-comparator.sh

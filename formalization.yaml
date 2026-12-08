@@ -1,0 +1,109 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Sharp coefficient bound for nonnegative quadratics on the sign cube"
+  description: >-
+    A constant-one quadratic with symmetric zero-diagonal real edge weights,
+    nonnegative on every sign vector of a finite vertex set, has total squared
+    undirected-edge coefficient norm at most three. Equality on the full finite
+    sign cube holds exactly for a triangle whose three coefficients are products
+    of endpoint signs. This is the algebraic core of Information Composition
+    Release 003's resolution of the cut-polytope inradius and closest-facet
+    questions; the geometric conversion is in the cited manuscript.
+  authors:
+    - "Erald Cala"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Erald Cala"
+repository:
+  role: substantive-development
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52B12", "05C50"]
+sources:
+  - title: "The inradius of the cut polytope and its closest facets"
+    authors: ["Erald Cala"]
+    id: "doi:10.5281/zenodo.24856095"
+    type: "preprint"
+    location: "https://doi.org/10.5281/zenodo.24856095"
+    relationship: formalizes
+    note: "The bound and its equality classification are the precise algebraic proof statements in the paper's Lean supplement. The geometric corollaries remain in the prose manuscript."
+    license: "CC-BY-4.0"
+  - title: "The cut cone III: On the role of triangle facets"
+    authors: ["Michel Deza", "Monique Laurent", "Svatopluk Poljak"]
+    id: "doi:10.1007/BF02350631"
+    type: "article"
+    location: "https://doi.org/10.1007/BF02350631"
+    relationship: background
+    note: "The original closest-facet/inradius context, Conjectures 3.3 and 3.9. No endorsement by its authors is asserted."
+  - title: "Geometry of Cuts and Metrics"
+    authors: ["Michel Deza", "Monique Laurent"]
+    type: "book"
+    location: "Springer, 1997, section 31.7"
+    relationship: background
+    note: "Contains the general closest-facet conjecture. No endorsement asserted."
+related_formalizations:
+  - id: "https://github.com/information-composition/research/tree/b2c21fc7802ad4306d9e65ada2e489c0ad202d33/release-003/formal"
+    relationship: adapts
+    note: "The published Lean 4.28.0 development is the exact mathematical source of this module/toolchain migration. It remains unchanged."
+status:
+  scope: >-
+    The two compared declarations are the source's complete sharp energy
+    inequality and equality characterization for real symmetric zero-diagonal
+    coefficient matrices. The first quantifies over any finite vertex set,
+    the second over the whole finite type. No claim of a separately formalized
+    polytope inradius, uniqueness of center, or facet geometry is made.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: autonomous
+      models: []
+      framework: "Information Composition AI research workflow"
+      tool_setup: "The published manuscript credits autonomous AI researchers with developing and auditing the proof and Lean formalization. Exact original model identities are not documented in the released materials reviewed during migration."
+      prompting_notes: "Source manuscript and original formal code are retained; no claim of human authorship of the AI-derived proof."
+    - method: agent
+      models: ["OpenAI GPT-6.2 Astra"]
+      framework: "ChatGPT/Codex Work agent"
+      tool_setup: "Port to the Lean module system and supported toolchain; independent standalone mathematical statement layer; exact Lean and Comparator checks."
+      cost:
+        spend_usd: "subscription-based, not separately tracked"
+        hardware: "Linux cloud computer"
+  notes: >-
+    Erald Cala directed the original research and accepts editorial responsibility.
+    The original AI-generated proof and formalization are credited in the
+    manuscript. This migration preserves the theorem statements and changes only
+    module/visibility and library-compatibility infrastructure as required.
+fidelity:
+  divergences: >-
+    This port compares the two original algebraic theorem statements,
+    not a formalization of the manuscript's geometric conversion. The
+    statements' definitions and quantifiers are copied from the published
+    formal supplement. The original publication is not modified.
+review:
+  status: "internal-audit"
+  reviewers:
+    - "Autonomous AI research/referee agents"
+  notes: >-
+    Original formal statements were checked with Lean 4.28.0. The source
+    was migrated and cleanly rebuilt under Lean 4.35.0. The official Comparator
+    accepted the statement/axiom stage on fresh exports; the host's network
+    namespace policy prevented its combined sandboxed kernel invocation.
+    Direct official Lean, Lean paranoid, con-ron, NanoDa, Lean4Lean and
+    con-leche replays of that same solution export accepted it. This is internal local evidence,
+    not a completed Palomar pipeline, external peer review or registration.
+alignment:
+  namespace: "CutCube"
+  statements:
+    - source: "Release 003, sharp coefficient bound on nonnegative cube quadratics"
+      lean: "CutCube.palomar_cube_energy_le_three"
+      module: "Solution"
+      status: "proved"
+      note: "Delegates to the original CutCube.nonnegative_cube_energy_le_three."
+    - source: "Release 003, switched-triangle equality classification"
+      lean: "CutCube.palomar_cube_equality"
+      module: "Solution"
+      status: "proved"
+      note: "Delegates to the original CutCube.nonnegative_cube_equality."
+acknowledgements: "Lean, Mathlib, the original Deza–Laurent–Poljak problem authors, and the disclosed AI research systems."
